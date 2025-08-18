@@ -1,3 +1,5 @@
+import Node from './Node.js';
+
 class Tree {
   constructor(array) {
     this.array = array;
@@ -24,6 +26,22 @@ class Tree {
       return;
     }
     this._insertNode(this.root, newNode);
+  }
+
+  _insertNode(node, newNode) {
+    if (newNode.value < node.value) {
+      if (node.left === null) {
+        node.left = newNode;
+      } else {
+        this._insertNode(node.left, newNode);
+      }
+    } else if (newNode.value > node.value) {
+      if (node.right === null) {
+        node.right = newNode;
+      } else {
+        this._insertNode(node.right, newNode);
+      }
+    }
   }
 
   delteItem(value) {
@@ -98,9 +116,9 @@ class Tree {
     let depth = 0;
     let current = this.root;
     while (current !== null) {
-      if (value < current.value) {
+      if (value < current.data) {
         current = current.left;
-      } else if (value > current.value) {
+      } else if (value > current.data) {
         current = current.right;
       } else {
         return depth;
@@ -120,6 +138,23 @@ class Tree {
     this.root = this.buildTree(sortedArray);
   }
 
+  _insertNode(node, newNode) {
+    if (newNode.data < node.data) {
+      if (node.left === null) {
+        node.left = newNode;
+      } else {
+        this._insertNode(node.left, newNode);
+      }
+    } else if (newNode.data > node.data) {
+      if (node.right === null) {
+        node.right = newNode;
+      } else {
+        this._insertNode(node.right, newNode);
+      }
+    }
+    // If equal, we don't insert (BST property: no duplicates)
+  }
+
   _isBalancedNode(node) {
     if (node === null) return true;
 
@@ -128,12 +163,11 @@ class Tree {
     const rightHeight = this._height(node.right);
     const heightDiff = Math.abs(leftHeight - rightHeight);
 
-    // Check if current node is balanced and recursively check children
-    return (
-      heightDiff <= 1 &&
-      this._isBalancedNode(node.left) &&
-      this._isBalancedNode(node.right)
-    );
+    // A tree is balanced if:
+    // 1. The height difference between left and right subtrees is at most 1
+    // 2. Both left and right subtrees are balanced
+    if (heightDiff > 1) return false;
+    return this._isBalancedNode(node.left) && this._isBalancedNode(node.right);
   }
 
   _height(node) {
@@ -167,9 +201,9 @@ class Tree {
   _deleteNode(node, value) {
     if (node === null) return null;
 
-    if (value < node.value) {
+    if (value < node.data) {
       node.left = this._deleteNode(node.left, value);
-    } else if (value > node.value) {
+    } else if (value > node.data) {
       node.right = this._deleteNode(node.right, value);
     } else {
       // Node with one child or no child
@@ -178,10 +212,30 @@ class Tree {
 
       // Node with two children: get the inorder successor
       const minLargerNode = this._findMin(node.right);
-      node.value = minLargerNode.value;
-      node.right = this._deleteNode(node.right, minLargerNode.value);
+      node.data = minLargerNode.data;
+      node.right = this._deleteNode(node.right, minLargerNode.data);
     }
     return node;
+  }
+
+  _findMin(node) {
+    let current = node;
+    while (current.left !== null) {
+      current = current.left;
+    }
+    return current;
+  }
+
+  _inOrderTraversalToArray(node) {
+    const result = [];
+    const traverse = (node) => {
+      if (node === null) return;
+      traverse(node.left);
+      result.push(node.data);
+      traverse(node.right);
+    };
+    traverse(node);
+    return result;
   }
 }
 
@@ -197,3 +251,6 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
     prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
   }
 };
+
+export default Tree;
+export { prettyPrint };

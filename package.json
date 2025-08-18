@@ -1,0 +1,17 @@
+{
+  "name": "binary-search-tree",
+  "version": "1.0.0",
+  "description": "A binary search tree implementation in JavaScript",
+  "main": "Main.js",
+  "type": "module",
+  "scripts": {
+    "start": "node Main.js"
+  },
+  "keywords": [
+    "binary-search-tree",
+    "data-structures",
+    "javascript"
+  ],
+  "author": "ishensarabia",
+  "license": "MIT"
+}
